@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Measured Epicurean</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Nunito:wght@300;400;500;600&family=Nunito+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sage:       #8aaa8a;
+    --sage-lt:    #b3c9b3;
+    --sage-pale:  #e8f0e8;
+    --blush:      #e8c4b8;
+    --blush-deep: #d4967e;
+    --lavender:   #c5bde0;
+    --lav-pale:   #ede9f7;
+    --cream:      #fdf8f2;
+    --warm-white: #fff9f4;
+    --warm-tan:   #ecddd1;
+    --ink:        #3d3530;
+    --ink-soft:   #6b5f58;
+    --muted:      #9e928b;
+    --display: 'Playfair Display', Georgia, serif;
+    --body:    'Nunito', system-ui, sans-serif;
+    --light:   'Nunito Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-weight: 300;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(160deg, #f0ebe3 0%, #e9e4ee 50%, #e4ede4 100%);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(138,170,138,0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .herb-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .herb-sprig { opacity: 0.75; }
+  .site-eyebrow {
+    font-family: var(--light);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  h1 span {
+    display: block;
+    font-style: italic;
+    color: var(--sage);
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+  }
+  .tagline {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── NAV PILLS ─── */
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem 0.5rem;
+  }
+  nav button {
+    background: var(--warm-white);
+    border: 1.5px solid var(--warm-tan);
+    font-family: var(--body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.04em;
+  }
+  nav button:hover {
+    background: var(--sage-pale);
+    border-color: var(--sage-lt);
+    color: var(--ink);
+  }
+  nav button.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(138,170,138,0.35);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--warm-tan) 20%, var(--lavender) 50%, var(--warm-tan) 80%, transparent);
+    margin: 0.75rem auto 0;
+    max-width: 600px;
+  }
+
+  /* ─── MAIN ─── */
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 5rem;
+  }
+
+  /* ─── PANEL ─── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .panel-heading { margin-bottom: 1.5rem; }
+  .panel-heading h2 {
+    font-family: var(--display);
+    font-size: 1.65rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .panel-heading p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+
+  /* ─── CONVERTER CARD ─── */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--warm-tan);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 12px rgba(61,53,48,0.05);
+  }
+  .card-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.25rem;
+  }
+  .card-label .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blush);
+    flex-shrink: 0;
+  }
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: -0.75rem;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ─── INPUT ROW ─── */
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto 1fr;
+    gap: 0.75rem;
+    align-items: end;
+  }
+  .field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .field input[type="number"],
+  .field input[type="text"],
+  .field select {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--warm-tan);
+    border-radius: 10px;
+    background: var(--cream);
+    font-family: var(--body);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .field input[type="number"]:focus,
+  .field input[type="text"]:focus,
+  .field select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(138,170,138,0.18);
+  }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+
+  /* ─── SWAP BUTTON ─── */
+  .arrow-mid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.1rem;
+  }
+  .swap-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--warm-tan);
+    background: var(--warm-white);
+    cursor: pointer;
+    color: var(--sage);
+    font-size: 1.05rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .swap-btn:hover {
+    background: var(--sage-pale);
+    border-color: var(--sage-lt);
+    transform: rotate(90deg);
+  }
+
+  /* ─── RESULT BOX ─── */
+  .result-box {
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.35rem;
+    background: linear-gradient(135deg, var(--sage-pale) 0%, var(--lav-pale) 100%);
+    border-radius: 10px;
+    border: 1px solid var(--sage-lt);
+    min-height: 3.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .result-num {
+    font-family: var(--display);
+    font-size: 2.1rem;
+    font-weight: 500;
+    color: var(--sage);
+    line-height: 1;
+  }
+  .result-unit {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+  .result-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .result-empty {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* ─── COPY BUTTON ─── */
+  .copy-btn {
+    margin-left: auto;
+    padding: 0.28rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid var(--sage-lt);
+    background: transparent;
+    color: var(--sage);
+    font-size: 0.72rem;
+    font-family: var(--body);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: var(--sage-pale); }
+  .copy-btn.copied {
+    color: var(--ink-soft);
+    border-color: var(--warm-tan);
+    background: var(--warm-tan);
+  }
+
+  /* ─── REFERENCE TABLES ─── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .ref-table thead th {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    text-align: left;
+    padding: 0.5rem 0.9rem;
+    border-bottom: 2px solid var(--sage-pale);
+  }
+  .ref-table tbody td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--warm-tan);
+    color: var(--ink-soft);
+    vertical-align: middle;
+  }
+  .ref-table tbody tr:last-child td { border-bottom: none; }
+  .ref-table tbody tr:nth-child(even) td { background: rgba(232,240,232,0.3); }
+  .val {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ─── RECIPE SCALER ─── */
+  .scale-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    gap: 0.75rem;
+    align-items: end;
+    margin-bottom: 0.5rem;
+  }
+  .scale-badge {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 0.1rem;
+  }
+  .scale-factor-tag {
+    background: var(--sage);
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: center;
+  }
+  .scale-arrow {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 0.6rem;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .scale-header {
+    display: grid;
+    grid-template-columns: 1fr 90px 110px 1fr 28px;
+    gap: 0.5rem;
+    padding: 0 0 0.4rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border-bottom: 2px solid var(--sage-pale);
+    margin-bottom: 0.3rem;
+  }
+  .scale-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 110px 1fr 28px;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--warm-tan);
+  }
+  .scale-row:last-of-type { border-bottom: none; }
+  .ing-name, .ing-amt {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1.5px solid var(--warm-tan);
+    border-radius: 8px;
+    background: var(--cream);
+    font-family: var(--body);
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .ing-name:focus, .ing-amt:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(138,170,138,0.18);
+  }
+  .ing-unit-wrap { position: relative; }
+  .ing-unit-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.7rem;
+    pointer-events: none;
+  }
+  .ing-unit {
+    width: 100%;
+    padding: 0.55rem 1.6rem 0.55rem 0.75rem;
+    border: 1.5px solid var(--warm-tan);
+    border-radius: 8px;
+    background: var(--cream);
+    font-family: var(--body);
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.18s;
+  }
+  .ing-unit:focus { border-color: var(--sage); }
+  .ing-scaled {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--sage);
+    text-align: left;
+    padding-left: 0.25rem;
+  }
+  .remove-row {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.2rem;
+    line-height: 1;
+    transition: color 0.15s;
+    text-align: center;
+  }
+  .remove-row:hover { color: var(--blush-deep); }
+  .add-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px dashed var(--sage-lt);
+    background: transparent;
+    color: var(--sage);
+    font-family: var(--body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .add-btn:hover {
+    background: var(--sage-pale);
+    border-color: var(--sage);
+    border-style: solid;
+  }
+  .scale-empty {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+    border-top: 1px solid var(--warm-tan);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 560px) {
+    .input-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .arrow-mid { display: none; }
+    .scale-controls {
+      grid-template-columns: 1fr auto 1fr;
+    }
+    .scale-badge { display: none; }
+    .scale-header {
+      grid-template-columns: 1fr 80px 90px 1fr 24px;
+      font-size: 0.56rem;
+    }
+    .scale-row {
+      grid-template-columns: 1fr 80px 90px 1fr 24px;
+    }
+  }
+  @media (max-width: 420px) {
+    .scale-header, .scale-row {
+      grid-template-columns: 1fr 70px 80px auto 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="herb-row">
+      <!-- Rosemary -->
+      <svg class="herb-sprig" width="40" height="60" viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="58" x2="20" y2="8" stroke="#8aaa8a" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="14" cy="48" rx="5" ry="2.5" fill="#b3c9b3" transform="rotate(-30 14 48)"/>
+        <ellipse cx="26" cy="42" rx="5" ry="2.5" fill="#8aaa8a" transform="rotate(30 26 42)"/>
+        <ellipse cx="13" cy="35" rx="5" ry="2.5" fill="#b3c9b3" transform="rotate(-25 13 35)"/>
+        <ellipse cx="27" cy="29" rx="5" ry="2.5" fill="#8aaa8a" transform="rotate(25 27 29)"/>
+        <ellipse cx="14" cy="22" rx="4.5" ry="2" fill="#b3c9b3" transform="rotate(-20 14 22)"/>
+        <ellipse cx="26" cy="16" rx="4" ry="2" fill="#8aaa8a" transform="rotate(20 26 16)"/>
+        <ellipse cx="20" cy="10" rx="3.5" ry="2" fill="#c5bde0"/>
+      </svg>
+      <!-- Thyme -->
+      <svg class="herb-sprig" width="50" height="64" viewBox="0 0 50 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 62 Q22 45 20 30 Q18 18 25 8" stroke="#8aaa8a" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="16" cy="52" rx="5" ry="3" fill="#e8c4b8" transform="rotate(-40 16 52)"/>
+        <ellipse cx="34" cy="46" rx="5" ry="3" fill="#d4967e" transform="rotate(35 34 46)"/>
+        <ellipse cx="15" cy="39" rx="5" ry="3" fill="#e8c4b8" transform="rotate(-35 15 39)"/>
+        <ellipse cx="33" cy="33" rx="4.5" ry="2.5" fill="#d4967e" transform="rotate(30 33 33)"/>
+        <ellipse cx="16" cy="26" rx="4" ry="2.5" fill="#e8c4b8" transform="rotate(-30 16 26)"/>
+        <ellipse cx="31" cy="20" rx="4" ry="2.5" fill="#d4967e" transform="rotate(25 31 20)"/>
+        <ellipse cx="25" cy="12" rx="3.5" ry="2" fill="#c5bde0"/>
+      </svg>
+      <!-- Lavender -->
+      <svg class="herb-sprig" width="40" height="68" viewBox="0 0 40 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="66" x2="20" y2="20" stroke="#8aaa8a" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="20" cy="18" rx="4" ry="6" fill="#c5bde0"/>
+        <ellipse cx="20" cy="14" rx="3.5" ry="5" fill="#b5aad8"/>
+        <ellipse cx="20" cy="10" rx="3" ry="4.5" fill="#c5bde0"/>
+        <ellipse cx="20" cy="6" rx="2.5" ry="3.5" fill="#b5aad8"/>
+        <ellipse cx="20" cy="3" rx="2" ry="3" fill="#c5bde0"/>
+        <ellipse cx="13" cy="34" rx="3.5" ry="2" fill="#b3c9b3" transform="rotate(-40 13 34)"/>
+        <ellipse cx="27" cy="29" rx="3.5" ry="2" fill="#b3c9b3" transform="rotate(40 27 29)"/>
+        <ellipse cx="12" cy="44" rx="3" ry="1.8" fill="#b3c9b3" transform="rotate(-35 12 44)"/>
+        <ellipse cx="28" cy="40" rx="3" ry="1.8" fill="#b3c9b3" transform="rotate(35 28 40)"/>
+      </svg>
+      <!-- Mint -->
+      <svg class="herb-sprig" width="50" height="60" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 58 Q24 44 23 32 Q22 20 25 10" stroke="#8aaa8a" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="14" cy="50" rx="7" ry="4.5" fill="#b3c9b3" transform="rotate(-30 14 50)"/>
+        <ellipse cx="36" cy="44" rx="7" ry="4.5" fill="#8aaa8a" transform="rotate(30 36 44)"/>
+        <ellipse cx="13" cy="36" rx="6.5" ry="4" fill="#b3c9b3" transform="rotate(-28 13 36)"/>
+        <ellipse cx="37" cy="31" rx="6.5" ry="4" fill="#8aaa8a" transform="rotate(28 37 31)"/>
+        <ellipse cx="14" cy="22" rx="5.5" ry="3.5" fill="#b3c9b3" transform="rotate(-22 14 22)"/>
+        <ellipse cx="36" cy="17" rx="5" ry="3" fill="#8aaa8a" transform="rotate(22 36 17)"/>
+        <ellipse cx="25" cy="12" rx="4" ry="3" fill="#e8f0e8"/>
+      </svg>
+      <!-- Rosemary 2 (lavender hue) -->
+      <svg class="herb-sprig" width="38" height="58" viewBox="0 0 38 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="19" y1="56" x2="19" y2="8" stroke="#8aaa8a" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="12" cy="46" rx="5" ry="2.5" fill="#c5bde0" transform="rotate(-30 12 46)"/>
+        <ellipse cx="26" cy="40" rx="5" ry="2.5" fill="#b5aad8" transform="rotate(30 26 40)"/>
+        <ellipse cx="11" cy="33" rx="5" ry="2.5" fill="#c5bde0" transform="rotate(-25 11 33)"/>
+        <ellipse cx="27" cy="27" rx="4.5" ry="2" fill="#b5aad8" transform="rotate(25 27 27)"/>
+        <ellipse cx="12" cy="20" rx="4" ry="2" fill="#c5bde0" transform="rotate(-20 12 20)"/>
+        <ellipse cx="26" cy="14" rx="3.5" ry="2" fill="#b5aad8" transform="rotate(20 26 14)"/>
+        <ellipse cx="19" cy="9" rx="3" ry="2" fill="#e8c4b8"/>
+      </svg>
+    </div>
+    <p class="site-eyebrow">Kitchen Conversions</p>
+    <h1>The Measured <span>Epicurean</span></h1>
+    <p class="tagline">Every measure, beautifully exact</p>
+  </div>
+</header>
+
+<nav id="main-nav">
+  <button class="active" data-panel="volume">Volume</button>
+  <button data-panel="weight">Weight</button>
+  <button data-panel="temperature">Temperature</button>
+  <button data-panel="pan">Pan Size</button>
+  <button data-panel="scale">Scale Recipe</button>
+  <button data-panel="reference">Quick Reference</button>
+</nav>
+<div class="divider"></div>
+
+<main>
+
+  <!-- ── VOLUME ── -->
+  <section class="panel active" id="panel-volume">
+    <div class="panel-heading">
+      <h2>Volume</h2>
+      <p>Cups, tablespoons, ounces, milliliters — liquid and dry</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Convert any volume</div>
+      <div class="input-row">
+        <div class="field">
+          <label>Amount</label>
+          <input type="number" id="vol-amount" min="0" step="any" placeholder="e.g. 2">
+        </div>
+        <div class="field">
+          <label>From</label>
+          <div class="select-wrap">
+            <select id="vol-from">
+              <option value="tsp">Teaspoon (tsp)</option>
+              <option value="tbsp">Tablespoon (tbsp)</option>
+              <option value="floz">Fluid Ounce (fl oz)</option>
+              <option value="cup">Cup</option>
+              <option value="pint">Pint</option>
+              <option value="quart">Quart</option>
+              <option value="gallon">Gallon</option>
+              <option value="ml">Milliliter (ml)</option>
+              <option value="liter">Liter (L)</option>
+            </select>
+          </div>
+        </div>
+        <div class="arrow-mid">
+          <button class="swap-btn" onclick="swapSel('vol-from','vol-to',doVol)" title="Swap units">⇌</button>
+        </div>
+        <div class="field">
+          <label>To</label>
+          <div class="select-wrap">
+            <select id="vol-to">
+              <option value="tsp">Teaspoon (tsp)</option>
+              <option value="tbsp">Tablespoon (tbsp)</option>
+              <option value="floz">Fluid Ounce (fl oz)</option>
+              <option value="cup" selected>Cup</option>
+              <option value="pint">Pint</option>
+              <option value="quart">Quart</option>
+              <option value="gallon">Gallon</option>
+              <option value="ml">Milliliter (ml)</option>
+              <option value="liter">Liter (L)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="result-box" id="vol-result">
+        <span class="result-empty">Enter an amount to convert</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WEIGHT ── -->
+  <section class="panel" id="panel-weight">
+    <div class="panel-heading">
+      <h2>Weight</h2>
+      <p>Grams, ounces, pounds, kilograms</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Convert any weight</div>
+      <div class="input-row">
+        <div class="field">
+          <label>Amount</label>
+          <input type="number" id="wt-amount" min="0" step="any" placeholder="e.g. 8">
+        </div>
+        <div class="field">
+          <label>From</label>
+          <div class="select-wrap">
+            <select id="wt-from">
+              <option value="g">Gram (g)</option>
+              <option value="kg">Kilogram (kg)</option>
+              <option value="oz" selected>Ounce (oz)</option>
+              <option value="lb">Pound (lb)</option>
+            </select>
+          </div>
+        </div>
+        <div class="arrow-mid">
+          <button class="swap-btn" onclick="swapSel('wt-from','wt-to',doWt)" title="Swap units">⇌</button>
+        </div>
+        <div class="field">
+          <label>To</label>
+          <div class="select-wrap">
+            <select id="wt-to">
+              <option value="g" selected>Gram (g)</option>
+              <option value="kg">Kilogram (kg)</option>
+              <option value="oz">Ounce (oz)</option>
+              <option value="lb">Pound (lb)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="result-box" id="wt-result">
+        <span class="result-empty">Enter an amount to convert</span>
+      </div>
+    </div>
+
+    <!-- Ingredient-specific weight -->
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Convert by ingredient</div>
+      <p class="card-desc">Cup volumes vary by ingredient density — this converts accurately.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;">
+        <div class="field">
+          <label>Amount</label>
+          <input type="number" id="ing-qty" min="0" step="any" placeholder="1">
+        </div>
+        <div class="field">
+          <label>Unit</label>
+          <div class="select-wrap">
+            <select id="ing-vol">
+              <option value="1">cups</option>
+              <option value="0.0625">tablespoons</option>
+              <option value="0.020833">teaspoons</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Ingredient</label>
+        <div class="select-wrap">
+          <select id="ing-select">
+            <option value="120">All-purpose flour</option>
+            <option value="120">Bread flour</option>
+            <option value="114">Cake flour</option>
+            <option value="120">Whole wheat flour</option>
+            <option value="96">Almond flour</option>
+            <option value="65">Coconut flour</option>
+            <option value="200">Granulated sugar</option>
+            <option value="213">Brown sugar (packed)</option>
+            <option value="120">Powdered sugar</option>
+            <option value="227">Butter (softened)</option>
+            <option value="340">Honey / Maple syrup</option>
+            <option value="240">Water / Milk</option>
+            <option value="245">Heavy cream</option>
+            <option value="85">Cocoa powder</option>
+            <option value="90">Rolled oats</option>
+            <option value="185">Rice (uncooked)</option>
+            <option value="130">Cornstarch</option>
+            <option value="190">Peanut butter</option>
+            <option value="290">Cream cheese</option>
+            <option value="230">Sour cream / Yogurt</option>
+            <option value="145">Salt (table)</option>
+            <option value="288">Baking soda</option>
+            <option value="115">Baking powder</option>
+            <option value="85">Shredded coconut</option>
+            <option value="170">Chocolate chips</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box" id="ing-result" style="margin-top:1rem;">
+        <span class="result-empty">Enter an amount above</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEMPERATURE ── -->
+  <section class="panel" id="panel-temperature">
+    <div class="panel-heading">
+      <h2>Temperature</h2>
+      <p>Fahrenheit, Celsius, and Gas Mark for oven baking</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Convert any temperature</div>
+      <div class="input-row">
+        <div class="field">
+          <label>Temperature</label>
+          <input type="number" id="temp-amount" step="any" placeholder="e.g. 350">
+        </div>
+        <div class="field">
+          <label>From</label>
+          <div class="select-wrap">
+            <select id="temp-from">
+              <option value="f" selected>Fahrenheit (°F)</option>
+              <option value="c">Celsius (°C)</option>
+              <option value="gas">Gas Mark</option>
+            </select>
+          </div>
+        </div>
+        <div class="arrow-mid">
+          <button class="swap-btn" onclick="swapSel('temp-from','temp-to',doTemp)" title="Swap units">⇌</button>
+        </div>
+        <div class="field">
+          <label>To</label>
+          <div class="select-wrap">
+            <select id="temp-to">
+              <option value="f">Fahrenheit (°F)</option>
+              <option value="c" selected>Celsius (°C)</option>
+              <option value="gas">Gas Mark</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="result-box" id="temp-result">
+        <span class="result-empty">Enter a temperature to convert</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Oven temperature guide</div>
+      <table class="ref-table">
+        <thead>
+          <tr><th>Description</th><th>°F</th><th>°C</th><th>Gas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Very Low</td><td class="val">250°</td><td>120°</td><td>½</td></tr>
+          <tr><td>Low</td><td class="val">300°</td><td>150°</td><td>2</td></tr>
+          <tr><td>Moderate Low</td><td class="val">325°</td><td>165°</td><td>3</td></tr>
+          <tr><td>Moderate</td><td class="val">350°</td><td>175°</td><td>4</td></tr>
+          <tr><td>Moderate High</td><td class="val">375°</td><td>190°</td><td>5</td></tr>
+          <tr><td>Hot</td><td class="val">400°</td><td>205°</td><td>6</td></tr>
+          <tr><td>Very Hot</td><td class="val">450°</td><td>230°</td><td>8</td></tr>
+          <tr><td>Broil / Grill</td><td class="val">500°+</td><td>260°+</td><td>9+</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── PAN SIZE ── -->
+  <section class="panel" id="panel-pan">
+    <div class="panel-heading">
+      <h2>Pan Size</h2>
+      <p>Find a pan's volume or compare substitutions</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Look up pan volume</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+        <div class="field">
+          <label>Size (inches)</label>
+          <input type="number" id="pan-size" min="1" step="0.5" placeholder="e.g. 9">
+        </div>
+        <div class="field">
+          <label>Pan Type</label>
+          <div class="select-wrap">
+            <select id="pan-type">
+              <option value="round">Round Cake Pan</option>
+              <option value="square">Square Baking Pan</option>
+              <option value="springform">Springform Pan</option>
+              <option value="rect">Rectangular Pan (9×13 ratio)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="result-box" id="pan-result" style="margin-top:1rem;">
+        <span class="result-empty">Enter a pan size above</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Common pan volumes</div>
+      <table class="ref-table">
+        <thead><tr><th>Pan</th><th>Size</th><th>Volume</th></tr></thead>
+        <tbody>
+          <tr><td>Round cake</td><td>8" × 2"</td><td class="val">6 cups</td></tr>
+          <tr><td>Round cake</td><td>9" × 2"</td><td class="val">8 cups</td></tr>
+          <tr><td>Square pan</td><td>8" × 8"</td><td class="val">8 cups</td></tr>
+          <tr><td>Square pan</td><td>9" × 9"</td><td class="val">10 cups</td></tr>
+          <tr><td>Rectangle</td><td>9" × 13"</td><td class="val">14 cups</td></tr>
+          <tr><td>Loaf pan</td><td>8.5" × 4.5"</td><td class="val">6 cups</td></tr>
+          <tr><td>Loaf pan</td><td>9" × 5"</td><td class="val">8 cups</td></tr>
+          <tr><td>Bundt pan</td><td>10" tube</td><td class="val">12 cups</td></tr>
+          <tr><td>Springform</td><td>9" × 3"</td><td class="val">10 cups</td></tr>
+          <tr><td>Muffin tin</td><td>12-cup standard</td><td class="val">3 cups total</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── SCALE RECIPE ── -->
+  <section class="panel" id="panel-scale">
+    <div class="panel-heading">
+      <h2>Scale Recipe</h2>
+      <p>Multiply or divide any recipe — ingredients scale instantly</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Serving size</div>
+      <div class="scale-controls">
+        <div class="field">
+          <label>Original servings</label>
+          <input type="number" id="scale-orig" min="0.25" step="0.25" value="4">
+        </div>
+        <div class="scale-arrow">→</div>
+        <div class="field">
+          <label>New servings</label>
+          <input type="number" id="scale-new" min="0.25" step="0.25" value="8">
+        </div>
+        <div class="scale-badge">
+          <div class="scale-factor-tag" id="scale-factor">×2</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Ingredients</div>
+      <div class="scale-header">
+        <span>Ingredient</span>
+        <span>Amount</span>
+        <span>Unit</span>
+        <span>Scaled</span>
+        <span></span>
+      </div>
+      <div id="scale-rows">
+        <p class="scale-empty" id="scale-empty-msg">Add ingredients below to start scaling</p>
+      </div>
+      <button class="add-btn" id="add-ingredient-btn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Add Ingredient
+      </button>
+    </div>
+  </section>
+
+  <!-- ── QUICK REFERENCE ── -->
+  <section class="panel" id="panel-reference">
+    <div class="panel-heading">
+      <h2>Quick Reference</h2>
+      <p>The essential ratios every cook should know by heart</p>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Volume equivalents</div>
+      <table class="ref-table">
+        <thead><tr><th>Measurement</th><th>Equivalent</th></tr></thead>
+        <tbody>
+          <tr><td>1 tablespoon</td><td class="val">3 tsp</td></tr>
+          <tr><td>⅛ cup</td><td class="val">2 tbsp · 1 fl oz · 30 ml</td></tr>
+          <tr><td>¼ cup</td><td class="val">4 tbsp · 2 fl oz · 59 ml</td></tr>
+          <tr><td>⅓ cup</td><td class="val">5 tbsp + 1 tsp · 79 ml</td></tr>
+          <tr><td>½ cup</td><td class="val">8 tbsp · 4 fl oz · 118 ml</td></tr>
+          <tr><td>¾ cup</td><td class="val">12 tbsp · 6 fl oz · 177 ml</td></tr>
+          <tr><td>1 cup</td><td class="val">16 tbsp · 8 fl oz · 237 ml</td></tr>
+          <tr><td>1 pint</td><td class="val">2 cups · 16 fl oz · 473 ml</td></tr>
+          <tr><td>1 quart</td><td class="val">4 cups · 2 pints · 946 ml</td></tr>
+          <tr><td>1 gallon</td><td class="val">16 cups · 4 quarts</td></tr>
+          <tr><td>1 liter</td><td class="val">4.23 cups · 33.8 fl oz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Weight equivalents</div>
+      <table class="ref-table">
+        <thead><tr><th>Measurement</th><th>Equivalent</th></tr></thead>
+        <tbody>
+          <tr><td>1 ounce</td><td class="val">28.35 g</td></tr>
+          <tr><td>4 ounces</td><td class="val">113 g · ¼ lb</td></tr>
+          <tr><td>8 ounces</td><td class="val">227 g · ½ lb</td></tr>
+          <tr><td>1 pound</td><td class="val">16 oz · 454 g</td></tr>
+          <tr><td>1 kilogram</td><td class="val">2.2 lb · 35.3 oz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Common ingredient weights per cup</div>
+      <table class="ref-table">
+        <thead><tr><th>Ingredient</th><th>Weight per Cup</th></tr></thead>
+        <tbody>
+          <tr><td>All-purpose flour</td><td class="val">120 g · 4.25 oz</td></tr>
+          <tr><td>Bread flour</td><td class="val">120 g · 4.25 oz</td></tr>
+          <tr><td>Cake flour</td><td class="val">114 g · 4 oz</td></tr>
+          <tr><td>Whole wheat flour</td><td class="val">120 g · 4.25 oz</td></tr>
+          <tr><td>Almond flour</td><td class="val">96 g · 3.4 oz</td></tr>
+          <tr><td>Coconut flour</td><td class="val">65 g · 2.3 oz</td></tr>
+          <tr><td>Granulated sugar</td><td class="val">200 g · 7 oz</td></tr>
+          <tr><td>Brown sugar, packed</td><td class="val">213 g · 7.5 oz</td></tr>
+          <tr><td>Powdered sugar</td><td class="val">120 g · 4.25 oz</td></tr>
+          <tr><td>Butter (softened)</td><td class="val">227 g · 8 oz</td></tr>
+          <tr><td>Honey / Maple syrup</td><td class="val">340 g · 12 oz</td></tr>
+          <tr><td>Water / Milk</td><td class="val">240 g · 8.5 oz</td></tr>
+          <tr><td>Heavy cream</td><td class="val">245 g · 8.6 oz</td></tr>
+          <tr><td>Cocoa powder</td><td class="val">85 g · 3 oz</td></tr>
+          <tr><td>Rolled oats</td><td class="val">90 g · 3.2 oz</td></tr>
+          <tr><td>Rice (uncooked)</td><td class="val">185 g · 6.5 oz</td></tr>
+          <tr><td>Cornstarch</td><td class="val">130 g · 4.6 oz</td></tr>
+          <tr><td>Chocolate chips</td><td class="val">170 g · 6 oz</td></tr>
+          <tr><td>Cream cheese</td><td class="val">290 g · 10.2 oz</td></tr>
+          <tr><td>Sour cream / Yogurt</td><td class="val">230 g · 8.1 oz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Butter conversions</div>
+      <table class="ref-table">
+        <thead><tr><th>Sticks</th><th>Cups</th><th>Tbsp</th><th>Grams</th><th>Oz</th></tr></thead>
+        <tbody>
+          <tr><td class="val">¼ stick</td><td>⅛ cup</td><td>2 tbsp</td><td>28 g</td><td>1 oz</td></tr>
+          <tr><td class="val">½ stick</td><td>¼ cup</td><td>4 tbsp</td><td>57 g</td><td>2 oz</td></tr>
+          <tr><td class="val">1 stick</td><td>½ cup</td><td>8 tbsp</td><td>113 g</td><td>4 oz</td></tr>
+          <tr><td class="val">2 sticks</td><td>1 cup</td><td>16 tbsp</td><td>227 g</td><td>8 oz</td></tr>
+          <tr><td class="val">4 sticks</td><td>2 cups</td><td>32 tbsp</td><td>454 g</td><td>16 oz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="dot"></span>Egg substitutes (per large egg)</div>
+      <table class="ref-table">
+        <thead><tr><th>Substitute</th><th>Amount</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>Flaxseed + water</td><td class="val">1 tbsp + 3 tbsp</td><td>Baked goods</td></tr>
+          <tr><td>Chia seed + water</td><td class="val">1 tbsp + 3 tbsp</td><td>Muffins, cookies</td></tr>
+          <tr><td>Applesauce</td><td class="val">¼ cup</td><td>Moist baked goods</td></tr>
+          <tr><td>Mashed banana</td><td class="val">¼ cup</td><td>Pancakes, quick breads</td></tr>
+          <tr><td>Aquafaba</td><td class="val">3 tbsp</td><td>Meringue, mayonnaise</td></tr>
+          <tr><td>Silken tofu, blended</td><td class="val">¼ cup</td><td>Dense cakes, brownies</td></tr>
+          <tr><td>Yogurt / Sour cream</td><td class="val">¼ cup</td><td>Cakes, muffins</td></tr>
+          <tr><td>Vinegar + baking soda</td><td class="val">1 tbsp + 1 tsp</td><td>Light cakes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>The Measured Epicurean &nbsp;·&nbsp; Standard US measurements</footer>
+
+<script>
+// ── NAVIGATION ──
+const navEl = document.getElementById('main-nav');
+navEl.addEventListener('click', e => {
+  if (!e.target.matches('button')) return;
+  navEl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('panel-' + e.target.dataset.panel).classList.add('active');
+});
+
+// ── SWAP UNITS ──
+function swapSel(fromId, toId, callback) {
+  const a = document.getElementById(fromId);
+  const b = document.getElementById(toId);
+  [a.value, b.value] = [b.value, a.value];
+  callback();
+}
+
+// ── FRACTION HELPERS ──
+const FRACS = [
+  [1,8,'⅛'],[1,4,'¼'],[1,3,'⅓'],[3,8,'⅜'],[1,2,'½'],
+  [5,8,'⅝'],[2,3,'⅔'],[3,4,'¾'],[7,8,'⅞']
+];
+function nearFrac(dec) {
+  for (const [n, d, sym] of FRACS) {
+    if (Math.abs(dec - n/d) < 0.035) return sym;
+  }
+  return null;
+}
+function fmtVol(n) {
+  if (isNaN(n)) return { primary: '—', hint: null };
+  if (Math.abs(n) < 0.001) return { primary: '0', hint: null };
+  const whole = Math.floor(Math.abs(n)) * Math.sign(n);
+  const dec   = Math.abs(n) - Math.abs(whole);
+  const sign  = n < 0 ? '−' : '';
+  if (dec < 0.025) return { primary: sign + nf(Math.round(Math.abs(n))), hint: null };
+  const f = nearFrac(dec);
+  if (f) {
+    const wholeStr = Math.abs(whole) > 0 ? Math.abs(whole) + ' ' : '';
+    return { primary: sign + wholeStr + f, hint: nf(Math.abs(n)) };
+  }
+  return { primary: nf(Math.abs(n)), hint: null };
+}
+
+// ── COPY RESULT ──
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+  }).catch(() => {
+    // Fallback for environments without clipboard API
+    btn.textContent = 'Done';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+  });
+}
+
+// ── VOLUME ──
+const VOL_ML  = { tsp:4.92892, tbsp:14.7868, floz:29.5735, cup:236.588, pint:473.176, quart:946.353, gallon:3785.41, ml:1, liter:1000 };
+const VOL_LBL = { tsp:'tsp', tbsp:'tbsp', floz:'fl oz', cup:'cups', pint:'pints', quart:'quarts', gallon:'gallons', ml:'ml', liter:'L' };
+function doVol() {
+  const amt  = parseFloat(document.getElementById('vol-amount').value);
+  const from = document.getElementById('vol-from').value;
+  const to   = document.getElementById('vol-to').value;
+  const el   = document.getElementById('vol-result');
+  if (isNaN(amt) || document.getElementById('vol-amount').value === '') {
+    el.innerHTML = '<span class="result-empty">Enter an amount to convert</span>'; return;
+  }
+  const ml  = amt * VOL_ML[from];
+  const res = ml / VOL_ML[to];
+  const { primary, hint } = fmtVol(res);
+  const copyStr = `${nf(res)} ${VOL_LBL[to]}`;
+  el.innerHTML = `<span class="result-num">${primary}</span><span class="result-unit">&nbsp;${VOL_LBL[to]}</span>${hint ? `<span class="result-hint">&ensp;(${hint})</span>` : ''}<button class="copy-btn" onclick="copyText('${copyStr}',this)">Copy</button>`;
+}
+['vol-amount','vol-from','vol-to'].forEach(id => document.getElementById(id).addEventListener('input', doVol));
+
+// ── WEIGHT ──
+const WT_G   = { g:1, kg:1000, oz:28.3495, lb:453.592 };
+const WT_LBL = { g:'g', kg:'kg', oz:'oz', lb:'lb' };
+function doWt() {
+  const amt  = parseFloat(document.getElementById('wt-amount').value);
+  const from = document.getElementById('wt-from').value;
+  const to   = document.getElementById('wt-to').value;
+  const el   = document.getElementById('wt-result');
+  if (isNaN(amt) || document.getElementById('wt-amount').value === '') {
+    el.innerHTML = '<span class="result-empty">Enter an amount to convert</span>'; return;
+  }
+  const g   = amt * WT_G[from];
+  const res = g / WT_G[to];
+  const copyStr = `${nf(res)} ${WT_LBL[to]}`;
+  el.innerHTML = `<span class="result-num">${nf(res)}</span><span class="result-unit">&nbsp;${WT_LBL[to]}</span><button class="copy-btn" onclick="copyText('${copyStr}',this)">Copy</button>`;
+}
+['wt-amount','wt-from','wt-to'].forEach(id => document.getElementById(id).addEventListener('input', doWt));
+
+// ── INGREDIENT WEIGHT ──
+function doIngredient() {
+  const qty     = parseFloat(document.getElementById('ing-qty').value);
+  const factor  = parseFloat(document.getElementById('ing-vol').value);
+  const gPerCup = parseFloat(document.getElementById('ing-select').value);
+  const el      = document.getElementById('ing-result');
+  if (isNaN(qty) || document.getElementById('ing-qty').value === '') {
+    el.innerHTML = '<span class="result-empty">Enter an amount above</span>'; return;
+  }
+  const grams = qty * factor * gPerCup;
+  const oz    = grams / 28.3495;
+  el.innerHTML = `<span class="result-num">${nf(grams)}</span><span class="result-unit">&nbsp;g</span><span class="result-hint">&ensp;· ${nf(oz)} oz</span><button class="copy-btn" onclick="copyText('${nf(grams)} g',this)">Copy</button>`;
+}
+['ing-qty','ing-vol','ing-select'].forEach(id => document.getElementById(id).addEventListener('input', doIngredient));
+
+// ── TEMPERATURE ──
+const TEMP_LBL = { f:'°F', c:'°C', gas:'Gas Mark' };
+function toC(v, u)   { return u==='f' ? (v-32)*5/9   : u==='gas' ? (v*25+130)*5/9 : v; }
+function fromC(c, u) { return u==='f' ? c*9/5+32      : u==='gas' ? Math.round((c*9/5-130)/25) : c; }
+function doTemp() {
+  const amt  = parseFloat(document.getElementById('temp-amount').value);
+  const from = document.getElementById('temp-from').value;
+  const to   = document.getElementById('temp-to').value;
+  const el   = document.getElementById('temp-result');
+  if (isNaN(amt) || document.getElementById('temp-amount').value === '') {
+    el.innerHTML = '<span class="result-empty">Enter a temperature to convert</span>'; return;
+  }
+  const res = fromC(toC(amt, from), to);
+  const copyStr = `${nf(res)} ${TEMP_LBL[to]}`;
+  el.innerHTML = `<span class="result-num">${nf(res)}</span><span class="result-unit">&nbsp;${TEMP_LBL[to]}</span><button class="copy-btn" onclick="copyText('${copyStr}',this)">Copy</button>`;
+}
+['temp-amount','temp-from','temp-to'].forEach(id => document.getElementById(id).addEventListener('input', doTemp));
+
+// ── PAN SIZE ──
+function doPan() {
+  const size = parseFloat(document.getElementById('pan-size').value);
+  const type = document.getElementById('pan-type').value;
+  const el   = document.getElementById('pan-result');
+  if (isNaN(size) || document.getElementById('pan-size').value === '') {
+    el.innerHTML = '<span class="result-empty">Enter a pan size above</span>'; return;
+  }
+  const r = size / 2;
+  const CUP_IN3 = 14.4375; // cubic inches per cup
+  let cups, note;
+  if (type === 'round') {
+    cups = Math.PI * r * r * 2 / CUP_IN3;
+    note = `${size}" round × 2" deep`;
+  } else if (type === 'square') {
+    cups = size * size * 2 / CUP_IN3;
+    note = `${size}" × ${size}" × 2" deep`;
+  } else if (type === 'springform') {
+    cups = Math.PI * r * r * 3 / CUP_IN3;
+    note = `${size}" springform × 3" deep`;
+  } else {
+    // rect uses 9:13 ratio ≈ 0.692
+    const w = Math.round(size * 0.692 * 2) / 2;
+    cups = size * w * 2 / CUP_IN3;
+    note = `approx. ${size}" × ${w}"`;
+  }
+  const { primary } = fmtVol(cups);
+  el.innerHTML = `<span class="result-num">${primary}</span><span class="result-unit">&nbsp;cups <span style="color:var(--muted);font-size:0.78rem">(${note})</span></span>`;
+}
+['pan-size','pan-type'].forEach(id => document.getElementById(id).addEventListener('input', doPan));
+
+// ── RECIPE SCALER ──
+let scaleFactor = 2;
+let rowCount = 0;
+const VOL_UNITS = ['tsp','tbsp','cup','fl oz'];
+
+function updateScaleFactor() {
+  const orig = parseFloat(document.getElementById('scale-orig').value) || 1;
+  const newS = parseFloat(document.getElementById('scale-new').value) || 1;
+  scaleFactor = newS / orig;
+  const tag = document.getElementById('scale-factor');
+  const disp = Number.isInteger(scaleFactor) || scaleFactor === Math.round(scaleFactor * 4) / 4
+    ? '×' + (Math.round(scaleFactor * 100) / 100)
+    : '×' + scaleFactor.toFixed(3).replace(/0+$/, '');
+  tag.textContent = disp;
+  updateAllScaleRows();
+}
+
+function scaleVal(amt, unit) {
+  const result = amt * scaleFactor;
+  if (VOL_UNITS.includes(unit)) {
+    const { primary } = fmtVol(result);
+    return primary + ' ' + unit;
+  }
+  return nf(result) + ' ' + unit;
+}
+
+function updateAllScaleRows() {
+  document.querySelectorAll('.scale-row').forEach(row => {
+    const amt    = parseFloat(row.querySelector('.ing-amt').value);
+    const unit   = row.querySelector('.ing-unit').value;
+    const scaled = row.querySelector('.ing-scaled');
+    if (!isNaN(amt) && amt > 0) {
+      scaled.textContent = scaleVal(amt, unit);
+    } else {
+      scaled.textContent = '—';
+    }
+  });
+}
+
+function addIngredientRow() {
+  rowCount++;
+  const container = document.getElementById('scale-rows');
+  const empty = document.getElementById('scale-empty-msg');
+  if (empty) empty.remove();
+
+  const row = document.createElement('div');
+  row.className = 'scale-row';
+
+  row.innerHTML = `
+    <input type="text" class="ing-name" placeholder="e.g. Flour">
+    <input type="number" class="ing-amt" step="any" min="0" placeholder="0">
+    <div class="ing-unit-wrap">
+      <select class="ing-unit">
+        <option value="tsp">tsp</option>
+        <option value="tbsp">tbsp</option>
+        <option value="cup" selected>cup</option>
+        <option value="fl oz">fl oz</option>
+        <option value="ml">ml</option>
+        <option value="L">L</option>
+        <option value="g">g</option>
+        <option value="oz">oz</option>
+        <option value="lb">lb</option>
+        <option value="kg">kg</option>
+        <option value="whole">whole</option>
+        <option value="pinch">pinch</option>
+      </select>
+    </div>
+    <span class="ing-scaled">—</span>
+    <button class="remove-row" title="Remove">×</button>
+  `;
+
+  row.querySelector('.ing-amt').addEventListener('input', updateAllScaleRows);
+  row.querySelector('.ing-unit').addEventListener('change', updateAllScaleRows);
+  row.querySelector('.remove-row').addEventListener('click', () => {
+    row.remove();
+    if (!document.querySelector('.scale-row')) {
+      const p = document.createElement('p');
+      p.className = 'scale-empty';
+      p.id = 'scale-empty-msg';
+      p.textContent = 'Add ingredients below to start scaling';
+      document.getElementById('scale-rows').appendChild(p);
+    }
+  });
+
+  container.appendChild(row);
+}
+
+document.getElementById('add-ingredient-btn').addEventListener('click', addIngredientRow);
+document.getElementById('scale-orig').addEventListener('input', updateScaleFactor);
+document.getElementById('scale-new').addEventListener('input', updateScaleFactor);
+
+// ── FORMAT NUMBER ──
+function nf(n) {
+  if (Math.abs(n) >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  if (Math.abs(n) >= 100)  return parseFloat(n.toFixed(1)).toString();
+  if (Math.abs(n) >= 10)   return parseFloat(n.toFixed(2)).toString();
+  if (Math.abs(n) >= 1)    return parseFloat(n.toFixed(3)).toString();
+  return parseFloat(n.toFixed(4)).toString();
+}
+</script>
+</body>
+</html>
